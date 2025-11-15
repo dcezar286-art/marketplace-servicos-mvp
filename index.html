@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Marketplace de Serviços - Proposta de App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Proposta de aplicativo de marketplace de serviços, conectando clientes e prestadores em poucos cliques." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-alt: #020617;
+      --card: #020617;
+      --card-soft: #020617;
+      --stroke: #1e293b;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --accent: #22c55e;
+      --accent-soft: rgba(34, 197, 94, 0.15);
+      --accent-2: #3b82f6;
+      --danger: #f97373;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.7);
+      --radius-lg: 20px;
+      --radius-full: 999px;
+      --blur-bg: blur(16px);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.12), transparent 55%),
+        radial-gradient(circle at top right, rgba(34, 197, 94, 0.12), transparent 55%),
+        radial-gradient(circle at bottom, rgba(96, 165, 250, 0.10), transparent 60%),
+        #020617;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+      position: sticky;
+      top: 0;
+      padding: 12px 16px;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.95), rgba(2, 6, 23, 0.7), transparent);
+      backdrop-filter: blur(14px);
+      z-index: 10;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 20% 0%, #4ade80, #22c55e 40%, #16a34a 80%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.6);
+      font-weight: 800;
+      font-size: 18px;
+      color: #022c22;
+    }
+
+    .brand-title {
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      font-size: 16px;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: 0.18s ease;
+      padding: 4px 8px;
+      border-radius: 999px;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      background-color: rgba(148, 163, 184, 0.12);
+    }
+
+    .pill {
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background-color: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #4ade80;
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.9);
+    }
+
+    .hero {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 26px;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.1;
+      margin: 14px 0 10px;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(to right, #bbf7d0, #22c55e, #38bdf8);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-full);
+      border: none;
+      padding: 10px 18px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #022c22;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 14px 35px rgba(21, 128, 61, 0.5);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 18px 40px rgba(22, 163, 74, 0.55);
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-full);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      padding: 9px 16px;
+      font-size: 13px;
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      backdrop-filter: blur(14px);
+      transition: 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.95);
+      color: var(--text);
+    }
+
+    .hero-metrics {
+      display: flex;
+      margin-top: 22px;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .hero-metrics strong {
+      display: block;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .device-preview {
+      border-radius: 28px;
+      padding: 12px;
+      background: linear-gradient(145deg, rgba(148, 163, 184, 0.35), rgba(15, 23, 42, 0.8));
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.9);
+      max-width: 340px;
+      margin-left: auto;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .device-frame {
+      border-radius: 24px;
+      padding: 10px 10px 16px;
+      background: radial-gradient(circle at top, #0f172a, #020617 65%);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-notch {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 16px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .device-app {
+      margin-top: 22px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      padding: 10px 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .device-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .device-header strong {
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .role-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .role-btn {
+      border-radius: 999px;
+      border: none;
+      padding: 5px 0;
+      font-size: 11px;
+      cursor: pointer;
+      background: transparent;
+      color: var(--muted);
+      transition: 0.15s ease;
+    }
+
+    .role-btn.active {
+      background: linear-gradient(135deg, #22c55e, #3b82f6);
+      color: #022c22;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.6);
+    }
+
+    .device-search {
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .device-label {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .device-select,
+    .device-input {
+      border-radius: 999px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      padding: 5px 9px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      font-size: 11px;
+      outline: none;
+      width: 100%;
+    }
+
+    .device-select:focus,
+    .device-input:focus {
+      border-color: #22c55e;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.5);
+    }
+
+    .device-pro-list {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .pro-card {
+      border-radius: 12px;
+      border: 1px solid rgba(51, 65, 85, 0.8);
+      padding: 6px 7px;
+      display: flex;
+      gap: 8px;
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.18), transparent 60%);
+    }
+
+    .pro-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 20% 0, #22c55e, #0f172a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #022c22;
+      flex-shrink: 0;
+    }
+
+    .pro-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+    }
+
+    .pro-name {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .pro-meta {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .pro-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .pro-tag {
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-size: 9px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(55, 65, 81, 0.9);
+      color: var(--muted);
+    }
+
+    .pro-contact {
+      font-size: 10px;
+      margin-left: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .contact-chip {
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-size: 10px;
+      background: rgba(34, 197, 94, 0.08);
+      border: 1px solid rgba(34, 197, 94, 0.6);
+      color: #4ade80;
+    }
+
+    .small-badge {
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 9px;
+      border: 1px solid rgba(94, 234, 212, 0.7);
+      color: #67e8f9;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .section {
+      margin-top: 56px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .section-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 420px;
+    }
+
+    .concept-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.2fr);
+      gap: 18px;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      background: radial-gradient(circle at top left, rgba(34, 197, 94, 0.16), transparent 60%),
+                  rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(51, 65, 85, 0.85);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-soft {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(30, 64, 175, 0.6);
+      padding: 16px 18px;
+    }
+
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .list li {
+      margin-bottom: 6px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .list li::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+      position: absolute;
+      left: 0;
+      top: 8px;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      text-align: left;
+      border-bottom: 1px solid rgba(30, 64, 175, 0.5);
+    }
+
+    th {
+      font-weight: 500;
+      color: var(--muted);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    tbody tr:nth-child(even) {
+      background: rgba(15, 23, 42, 0.8);
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 11px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+      font-size: 12px;
+    }
+
+    .timeline-item {
+      border-radius: 12px;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      padding: 10px;
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .timeline-label {
+      font-size: 11px;
+      color: var(--accent-2);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-bottom: 2px;
+    }
+
+    .timeline-main {
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .timeline-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .badge-inline {
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+    }
+
+    .footnote {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    footer {
+      margin-top: 48px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(30, 64, 175, 0.7);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer span strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 840px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      nav {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .device-preview {
+        margin: 18px auto 0;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .section-header {
+        flex-direction: column;
+      }
+      .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header>
+      <div class="brand">
+        <div class="logo-badge">S</div>
+        <div>
+          <div class="brand-title">Serviços na Palma</div>
+          <div class="brand-sub">Marketplace de Serviços</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#conceito">Conceito</a>
+        <a href="#tecnico">Estrutura Técnica</a>
+        <a href="#custos">Custos</a>
+        <a href="#fases">Fases</a>
+        <a href="#monetizacao">Monetização</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <div class="pill">
+            <span class="pill-dot"></span>
+            MVP conceitual • Protótipo em HTML
+          </div>
+          <h1>
+            Conecte <span class="hero-highlight">clientes</span> e
+            <span class="hero-highlight">prestadores</span> em poucos cliques.
+          </h1>
+          <p>
+            Um marketplace de serviços onde o cliente escolhe a categoria, vê profissionais próximos
+            ou online e entra em contato direto via WhatsApp, chat interno ou ligação. Esta página
+            é a proposta visual e funcional do nosso futuro app móvel.
+          </p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="scrollToSection('conceito')">
+              Ver fluxo do usuário
+              <span>↓</span>
+            </button>
+            <button class="btn-ghost" onclick="scrollToSection('tecnico')">
+              Ver plano técnico &nbsp;•&nbsp; MVP em ~2 meses
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <strong>2 tipos de conta</strong>
+              Cliente &amp; Prestador de serviço
+            </div>
+            <div>
+              <strong>MVP enxuto</strong>
+              App funcional focado na conexão
+            </div>
+            <div>
+              <strong>Escalável</strong>
+              Pronto para monetização futura
+            </div>
+          </div>
+        </div>
+
+        <div class="device-preview">
+          <div class="device-frame">
+            <div class="device-notch"></div>
+            <div class="device-app">
+              <div class="device-header">
+                <div>
+                  <div style="font-size:10px; color:var(--muted);">Agora</div>
+                  <strong>Serviços na Palma</strong>
+                </div>
+                <span class="small-badge">Prévia do App</span>
+              </div>
+
+              <div class="device-search">
+                <label class="device-label">Tipo de usuário</label>
+                <div class="role-toggle">
+                  <button class="role-btn active" id="btnCliente" onclick="setRole('cliente')">
+                    Sou Cliente
+                  </button>
+                  <button class="role-btn" id="btnPrestador" onclick="setRole('prestador')">
+                    Sou Prestador
+                  </button>
+                </div>
+
+                <div id="clienteView">
+                  <div style="margin-top:6px;">
+                    <label class="device-label">Categoria de serviço</label>
+                    <select class="device-select" id="categoriaSelect" onchange="updateProfissionais()">
+                      <option value="eletricista">Eletricista</option>
+                      <option value="pintor">Pintor</option>
+                      <option value="marketing">Marketing Digital</option>
+                      <option value="diarista">Diarista</option>
+                      <option value="ti">Suporte de TI</option>
+                    </select>
+                  </div>
+                  <div style="margin-top:4px;">
+                    <label class="device-label">Filtrar por bairro / cidade</label>
+                    <input class="device-input" id="localInput" placeholder="Ex: Jaçanã, São Paulo" oninput="updateProfissionais()" />
+                  </div>
+
+                  <div class="device-pro-list" id="listaProfissionais">
+                    <!-- preenchido via JS -->
+                  </div>
+                </div>
+
+                <div id="prestadorView" style="display:none; margin-top:6px;">
+                  <label class="device-label">Resumo da conta prestador</label>
+                  <div class="device-pro-list">
+                    <div class="pro-card">
+                      <div class="pro-avatar">DC</div>
+                      <div class="pro-main">
+                        <div class="pro-name">Seu perfil profissional</div>
+                        <div class="pro-meta">
+                          Cadastre serviços, defina preço, adicione fotos e seja encontrado por
+                          clientes próximos.
+                        </div>
+                        <div class="pro-tags">
+                          <span class="pro-tag">Agenda de clientes</span>
+                          <span class="pro-tag">Chat interno</span>
+                        </div>
+                      </div>
+                      <div class="pro-contact">
+                        <span class="contact-chip">Plano Gratuito MVP</span>
+                        <span class="small-badge">Planos pagos em breve</span>
+                      </div>
+                    </div>
+                    <div class="pro-card">
+                      <div class="pro-avatar">★</div>
+                      <div class="pro-main">
+                        <div class="pro-name">Destaque nos resultados</div>
+                        <div class="pro-meta">
+                          Futuro modelo de monetização: destaque na busca, avaliação e selo de
+                          confiança.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 1 — Conceito do App -->
+      <section id="conceito" class="section">
+        <div class="section-header">
+          <div>
+            <div class="pill">
+              ETAPA 1
+              <span class="pill-dot"></span>
+              Conceito do App
+            </div>
+            <h2 class="section-title">Como o app funciona na prática</h2>
+          </div>
+          <p class="section-sub">
+            Dois tipos de usuários, um fluxo simples: o cliente escolhe a categoria, visualiza
+            profissionais próximos ou online e faz contato direto. O prestador cria o perfil e
+            recebe leads qualificados.
+          </p>
+        </div>
+
+        <div class="concept-grid">
+          <div class="card">
+            <h3>Fluxo do Cliente</h3>
+            <p class="section-sub">
+              O objetivo do lado cliente é encontrar alguém confiável o mais rápido possível, sem
+              burocracia.
+            </p>
+            <ul class="list">
+              <li>Escolhe se quer ver profissionais próximos ou atendimento online.</li>
+              <li>Filtra por categoria (eletricista, pintor, diarista, marketing digital etc.).</li>
+              <li>Vê uma lista com foto, nome, nota, preço médio e distância.</li>
+              <li>Abre o perfil para ver descrição, especialidades, avaliações e fotos.</li>
+              <li>Entra em contato direto via WhatsApp, chat interno ou ligação.</li>
+            </ul>
+
+            <div class="chip-row">
+              <span class="chip">Busca rápida</span>
+              <span class="chip">Filtro por categoria</span>
+              <span class="chip">Contato direto</span>
+              <span class="chip">Avaliações (futuro)</span>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <h3>Fluxo do Prestador</h3>
+            <p class="section-sub">
+              O prestador usa o app como vitrine de serviços, com foco em visibilidade e conversão.
+            </p>
+            <ul class="list">
+              <li>Cria uma conta como prestador de serviço.</li>
+              <li>Preenche perfil: nome, bio, especialidades, preço médio, área de atendimento.</li>
+              <li>Adiciona fotos de trabalhos, portfólio ou antes/depois.</li>
+              <li>Recebe contatos de clientes interessados direto no app ou WhatsApp.</li>
+              <li>No futuro: pode assinar plano pago para ganhar destaque nas buscas.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">Perfil profissional</span>
+              <span class="chip">Portfólio com fotos</span>
+              <span class="chip">Leads diretos</span>
+              <span class="chip">Planos premium (futuro)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 2 — Estrutura Técnica -->
+      <section id="tecnico" class="section">
+        <div class="section-header">
+          <div>
+            <div class="pill">
+              ETAPA 2
+              <span class="pill-dot"></span>
+              Estrutura Técnica
+            </div>
+            <h2 class="section-title">Stack pensada para crescer</h2>
+          </div>
+          <p class="section-sub">
+            Backend em Python, frontend mobile moderno e banco de dados preparado para escalar.
+            Começamos simples, mas com base sólida para evoluir para algo vendável.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <div class="card">
+            <h3>Linguagem &amp; Ferramentas</h3>
+            <ul class="list">
+              <li><strong>Backend:</strong> Python com Django ou Flask, expondo uma API REST.</li>
+              <li><strong>Frontend Mobile:</strong> React Native ou Flutter para app nas lojas.</li>
+              <li>Kivy como opção alternativa se quisermos manter tudo 100% Python.</li>
+              <li>Autenticação e push notifications via Firebase.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">Python</span>
+              <span class="chip">Django / Flask</span>
+              <span class="chip">React Native / Flutter</span>
+              <span class="chip">Firebase</span>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <h3>Infraestrutura &amp; Dados</h3>
+            <ul class="list">
+              <li><strong>Banco de dados:</strong> SQLite em desenvolvimento, PostgreSQL em produção.</li>
+              <li><strong>Hospedagem backend:</strong> Render, Railway ou Heroku.</li>
+              <li><strong>Armazenamento:</strong> Amazon S3 para fotos de perfis e portfólio.</li>
+              <li><strong>Escalabilidade:</strong> arquitetura em API permite novos apps (web, painel admin).</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">SQLite (dev)</span>
+              <span class="chip">PostgreSQL (prod)</span>
+              <span class="chip">Render / Railway</span>
+              <span class="chip">Amazon S3</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 3 — Custos e Investimento -->
+      <section id="custos" class="section">
+        <div class="section-header">
+          <div>
+            <div class="pill">
+              ETAPA 3
+              <span class="pill-dot"></span>
+              Custos &amp; Investimento
+            </div>
+            <h2 class="section-title">MVP com investimento enxuto</h2>
+          </div>
+          <p class="section-sub">
+            A ideia é começar com custo baixo, focando no MVP para validar se os clientes e
+            prestadores realmente usam e gostam. Com o app validado, aumentamos o investimento.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <div class="card">
+            <h3>Estimativa de custos</h3>
+            <table>
+              <thead>
+                <tr>
+                  <th>Etapa</th>
+                  <th>Custo estimado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Registro de domínio (.com / .com.br)</td>
+                  <td>R$ 40 – 70 / ano</td>
+                </tr>
+                <tr>
+                  <td>Hospedagem backend (Render / Railway)</td>
+                  <td>R$ 30 – 100 / mês</td>
+                </tr>
+                <tr>
+                  <td>Banco de dados PostgreSQL gerenciado</td>
+                  <td>R$ 20 – 60 / mês</td>
+                </tr>
+                <tr>
+                  <td>Publicação na Play Store</td>
+                  <td>R$ 125 (taxa única)</td>
+                </tr>
+                <tr>
+                  <td>Publicação na App Store (opcional)</td>
+                  <td>US$ 99 / ano</td>
+                </tr>
+                <tr>
+                  <td>Designer UI/UX (opcional)</td>
+                  <td>R$ 300 – 1.000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="footnote">
+              <strong>Total mínimo viável (MVP):</strong> aproximadamente R$ 500 a R$ 1.000,
+              dependendo das escolhas de infra e design.
+            </p>
+          </div>
+
+          <div class="card-soft">
+            <h3>Estrategia de início sem custo</h3>
+            <ul class="list">
+              <li>Rodar tudo localmente (backend + banco) nas primeiras versões.</li>
+              <li>Usar camadas grátis do Render / Railway para testes com poucos usuários.</li>
+              <li>Só registrar domínio e loja assim que o MVP estiver validado internamente.</li>
+              <li>Fazer primeiro design “casa” e contratar designer apenas para refinamento final.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">Começar sem custo fixo</span>
+              <span class="chip">Testes internos</span>
+              <span class="chip">Infra grátis no início</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ETAPA 4 — Fases de Desenvolvimento -->
+      <section id="fases" class="section">
+        <div class="section-header">
+          <div>
+            <div class="pill">
+              ETAPA 4
+              <span class="pill-dot"></span>
+              Fases de Desenvolvimento
+            </div>
+            <h2 class="section-title">Cronograma do MVP</h2>
+          </div>
+          <p class="section-sub">
+            O plano é ter um MVP funcional em cerca de 2 meses, com foco em teste real com
+            usuários e possibilidade de pivotar rápido.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-label">1ª semana</div>
+              <div class="timeline-main">Planejamento</div>
+              <div class="timeline-sub">
+                Definir telas, fluxos, categorias de serviço, níveis de acesso (cliente / prestador).
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">2ª semana</div>
+              <div class="timeline-main">Design</div>
+              <div class="timeline-sub">
+                Layout, identidade visual, componentes base do app e versão web de apresentação
+                (esta página).
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">3ª – 5ª semana</div>
+              <div class="timeline-main">Backend + Frontend</div>
+              <div class="timeline-sub">
+                API em Python, app mobile conectado, cadastro, login, listagem de serviços e fluxo de
+                contato.
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-label">6ª – 8ª semana</div>
+              <div class="timeline-main">Testes &amp; Publicação</div>
+              <div class="timeline-sub">
+                Ajustes de bugs, melhorias de UX, testes com amigos e primeiros prestadores e
+                publicação na Play Store.
+              </div>
+            </div>
+          </div>
+          <p class="footnote">
+            <span class="badge-inline">MVP em ~2 meses</span>
+            &nbsp;•&nbsp; depois disso, iteramos conforme feedback real de mercado.
+          </p>
+        </div>
+      </section>
+
+      <!-- ETAPA 6 — Monetização -->
+      <section id="monetizacao" class="section">
+        <div class="section-header">
+          <div>
+            <div class="pill">
+              ETAPA 6
+              <span class="pill-dot"></span>
+              Futuras Expansões &amp; Monetização
+            </div>
+            <h2 class="section-title">Como o app pode gerar receita</h2>
+          </div>
+          <p class="section-sub">
+            O MVP nasce gratuito para validar o uso. Depois, ativamos camadas de monetização:
+            destaque na busca, planos pagos para prestadores e comissão em serviços fechados.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <div class="card">
+            <h3>Monetização futura</h3>
+            <ul class="list">
+              <li>Planos pagos para prestadores aparecerem em destaque nas buscas.</li>
+              <li>Selo de “profissional verificado” para gerar confiança.</li>
+              <li>Comissão sobre serviços fechados dentro da plataforma.</li>
+              <li>Venda de créditos para impulsionar perfil por período (ex: 7 dias em destaque).</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">Planos premium</span>
+              <span class="chip">Comissão por serviço</span>
+              <span class="chip">Impulsionamento</span>
+            </div>
+          </div>
+
+          <div class="card-soft">
+            <h3>Funcionalidades de expansão</h3>
+            <ul class="list">
+              <li>Geolocalização com mapa interativo (GPS).</li>
+              <li>Sistema completo de avaliações e comentários.</li>
+              <li>Notificações push (pedido novo, mensagem, avaliação).</li>
+              <li>Chat interno com histórico de conversas.</li>
+            </ul>
+            <div class="chip-row">
+              <span class="chip">Mapa &amp; localização</span>
+              <span class="chip">Avaliações</span>
+              <span class="chip">Notificações push</span>
+              <span class="chip">Chat interno</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Este é um <strong>protótipo em HTML</strong> para apresentação da ideia do app ao sócio e futuros parceiros.</span>
+      <span>Próximo passo: implementar backend em Python + app mobile integrado.</span>
+    </footer>
+  </div>
+
+  <script>
+    const profissionaisMock = {
+      eletricista: [
+        {
+          nome: "Carlos Silva",
+          tag: "Eletricista Residencial",
+          distancia: "2,1 km • Jaçanã",
+          preco: "A partir de R$ 120",
+          canal: "WhatsApp"
+        },
+        {
+          nome: "Luz &amp; Cia",
+          tag: "Manutenção e instalação",
+          distancia: "Online agora",
+          preco: "Orçamento na hora",
+          canal: "Chat interno (futuro)"
+        }
+      ],
+      pintor: [
+        {
+          nome: "Jorge Pinturas",
+          tag: "Pintura interna e externa",
+          distancia: "3,4 km • Zona Norte",
+          preco: "A partir de R$ 250",
+          canal: "WhatsApp"
+        },
+        {
+          nome: "Equipe Color House",
+          tag: "Reforma completa",
+          distancia: "Atende toda São Paulo",
+          preco: "Sob orçamento",
+          canal: "Ligação"
+        }
+      ],
+      marketing: [
+        {
+          nome: "Ana Marques",
+          tag: "Social Media",
+          distancia: "Atendimento online",
+          preco: "Pacotes mensais",
+          canal: "WhatsApp"
+        },
+        {
+          nome: "Agência Digital 7",
+          tag: "Tráfego pago &amp; criativos",
+          distancia: "Brasil inteiro",
+          preco: "Sob consulta",
+          canal: "Reunião online"
+        }
+      ],
+      diarista: [
+        {
+          nome: "Maria Aparecida",
+          tag: "Diarista de confiança",
+          distancia: "Próximo de você",
+          preco: "Diária a combinar",
+          canal: "WhatsApp"
+        },
+        {
+          nome: "Time Limpeza Express",
+          tag: "Limpeza pós-obra",
+          distancia: "Até 15 km",
+          preco: "Pacotes por m²",
+          canal: "Ligação"
+        }
+      ],
+      ti: [
+        {
+          nome: "Daniel Tech",
+          tag: "Suporte em TI",
+          distancia: "Atendimento remoto",
+          preco: "Hora técnica",
+          canal: "WhatsApp"
+        },
+        {
+          nome: "Suporte Rápido",
+          tag: "Formatação &amp; redes",
+          distancia: "Zona Norte • SP",
+          preco: "Pacotes fechados",
+          canal: "Chat interno (futuro)"
+        }
+      ]
+    };
+
+    function initials(nome) {
+      return nome
+        .split(" ")
+        .map(p => p[0])
+        .join("")
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+    function updateProfissionais() {
+      const categoria = document.getElementById("categoriaSelect").value;
+      const local = (document.getElementById("localInput").value || "").trim();
+      const lista = document.getElementById("listaProfissionais");
+      const data = profissionaisMock[categoria] || [];
+
+      lista.innerHTML = "";
+
+      if (data.length === 0) {
+        lista.innerHTML =
+          '<div class="pro-meta">Nenhum profissional simulado para esta categoria ainda.</div>';
+        return;
+      }
+
+      data.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "pro-card";
+
+        const avatar = document.createElement("div");
+        avatar.className = "pro-avatar";
+        avatar.innerHTML = initials(p.nome);
+
+        const main = document.createElement("div");
+        main.className = "pro-main";
+
+        const name = document.createElement("div");
+        name.className = "pro-name";
+        name.innerHTML = p.nome;
+
+        const meta = document.createElement("div");
+        meta.className = "pro-meta";
+        meta.innerHTML = local
+          ? `${p.tag} • ${local}`
+          : `${p.tag} • ${p.distancia}`;
+
+        const tags = document.createElement("div");
+        tags.className = "pro-tags";
+        tags.innerHTML = `
+          <span class="pro-tag">Resposta rápida</span>
+          <span class="pro-tag">${p.preco}</span>
+        `;
+
+        main.appendChild(name);
+        main.appendChild(meta);
+        main.appendChild(tags);
+
+        const contact = document.createElement("div");
+        contact.className = "pro-contact";
+        contact.innerHTML = `
+          <span class="contact-chip">${p.canal}</span>
+          <span class="small-badge">Simulação de fluxo</span>
+        `;
+
+        card.appendChild(avatar);
+        card.appendChild(main);
+        card.appendChild(contact);
+
+        lista.appendChild(card);
+      });
+    }
+
+    function setRole(role) {
+      const btnCliente = document.getElementById("btnCliente");
+      const btnPrestador = document.getElementById("btnPrestador");
+      const clienteView = document.getElementById("clienteView");
+      const prestadorView = document.getElementById("prestadorView");
+
+      if (role === "cliente") {
+        btnCliente.classList.add("active");
+        btnPrestador.classList.remove("active");
+        clienteView.style.display = "block";
+        prestadorView.style.display = "none";
+      } else {
+        btnPrestador.classList.add("active");
+        btnCliente.classList.remove("active");
+        clienteView.style.display = "none";
+        prestadorView.style.display = "block";
+      }
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 80,
+        behavior: "smooth"
+      });
+    }
+
+    // Inicializa lista na carga
+    updateProfissionais();
+  </script>
+</body>
+</html>
